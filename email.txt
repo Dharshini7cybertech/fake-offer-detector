@@ -1,0 +1,27 @@
+with open("email.txt", encoding="utf-8") as file:
+    email = file.read().lower()
+
+warning_signs = {
+    "registration fee": ("Asks for money", 3),
+    "bank details": ("Asks for bank details", 3),
+    "otp": ("Asks for an OTP", 3),
+    "@gmail.com": ("Uses a free email address", 2),
+    "whatsapp": ("Moves the chat to WhatsApp", 1),
+    "today": ("Creates pressure", 1),
+}
+
+score = 0
+for word, (reason, points) in warning_signs.items():
+    if word in email:
+        print("[WARNING]", reason, "-", word)
+        score = score + points
+
+if score >= 5:
+    risk = "HIGH"
+elif score >= 2:
+    risk = "MEDIUM"
+else:
+    risk = "LOW"
+
+print("Score:", score)
+print("Risk:", risk)
